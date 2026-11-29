@@ -152,7 +152,8 @@ const test_tt = function () {
   }
 }
 
-/** negamax
+/** 
+ * negamax
  * @param {string} fen_start
  * @param {number} depth_max
  * @returns {return_search_result}
