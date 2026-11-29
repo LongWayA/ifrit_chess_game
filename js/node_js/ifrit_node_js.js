@@ -65,7 +65,7 @@ rl.on('line', (line) => {
   save_command(command);
 
   if (command === 'uci') {
-    console.log('id name Ifrit_js_23.11.26');
+    console.log('id name Ifrit_js_d_28.11.26');
     console.log('id author AnBr75');
     console.log('uciok');
   }

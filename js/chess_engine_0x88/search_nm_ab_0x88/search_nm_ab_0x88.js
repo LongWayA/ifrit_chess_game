@@ -319,6 +319,9 @@ const ab_searching_negamax_alpha_beta_id = (alpha, beta, chess_board_0x88, chess
   // достигли предельной глубины. вызываем статичискую оценку позиции
   if (depth >= depth_max) {
 
+    // TODO WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+    //Добавить ничью повтором ходов.
+
     //
     if (IS_QUIESCENCE_USE) {
       found_score = qs_quiescence_search(alpha, beta, chess_board_0x88, chess_board_key_64, depth);

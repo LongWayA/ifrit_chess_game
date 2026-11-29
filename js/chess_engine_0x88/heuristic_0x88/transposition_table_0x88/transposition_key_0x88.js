@@ -30,7 +30,7 @@ import {
 */
 
 //const IS_NODE_JS_USE = true;// 
-const IS_NODE_JS_USE = false;// 
+const TK_IS_NODE_JS_USE = false;// 
 
 let key_64_equal = 0;// совпадающие ключи
 let key_64_not_equal = 0;// не совпадающие ключи
@@ -71,7 +71,7 @@ const ini_random_key_array_64_tk = function () {
             if ((sq & 136) == 0) {// 136 0x88
                 // nnnnnnnnnnnnnnnnnnnnnn
 
-                if (IS_NODE_JS_USE) {
+                if (TK_IS_NODE_JS_USE) {
                     crypto.getRandomValues(uint_a_64);
                 } else {
                     self.crypto.getRandomValues(uint_a_64);
@@ -385,7 +385,8 @@ export {
     ini_random_key_array_64_tk, ini_key_array_64_tk, set_key_from_board_0x88_tk, test_chess_board_key_64_tk,
     key_update_do_move_0x88_tk, key_update_ep_move_0x88_tk, key_update_promo_move_0x88_tk,
     key_update_castle_move_0x88_tk, key_update_ep_0x88_tk, key_update_ep_sq_0x88_tk, key_update_QqKk_0x88_tk,
-    test_generation_key_64_tk, key_update_side_0x88_tk
+    test_generation_key_64_tk, key_update_side_0x88_tk,
+    TK_IS_NODE_JS_USE
 };
 
 /**

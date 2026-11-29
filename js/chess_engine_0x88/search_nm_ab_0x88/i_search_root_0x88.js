@@ -58,7 +58,8 @@ import {
 
 import {
   ini_random_key_array_64_tk, set_key_from_board_0x88_tk, test_chess_board_key_64_tk,
-  test_generation_key_64_tk
+  test_generation_key_64_tk,
+  TK_IS_NODE_JS_USE
 } from "../heuristic_0x88/transposition_table_0x88/transposition_key_0x88.js";
 
 import {
@@ -410,8 +411,9 @@ const searching_iterative_deepening_r = function (chessEngine_0x88_O, fen_start,
       number_move_legal = number_move_legal + 1;
 
       // node_js^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-      //chessEngine_0x88_O?.info_currmove_uci_from_searching_iterative_deepening_r(move_to_string_uci_ml(move_i, packing_moves), move_i, String(depth_max_current));
-
+      if (TK_IS_NODE_JS_USE) {
+        chessEngine_0x88_O?.info_currmove_uci_from_searching_iterative_deepening_r(move_to_string_uci_ml(move_i, packing_moves), move_i, String(depth_max_current));
+      }
       // пишем ход в линию варианта что бы следующая глубина видела от какого хода они появились
       add_move_to_pv_line_pv(move_i, packing_moves, packing_pv_line, depth);
 
@@ -481,7 +483,6 @@ const searching_iterative_deepening_r = function (chessEngine_0x88_O, fen_start,
     time_end = timer_O.getCurrentTimeMs();
     time_delta = (time_end - time_start) / 1000;
 
-    //DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD   
     if (AB_IS_TEST_BOARD_SCORE) {
       //test
       console.log("NNNNNNNNNNNNNNNNNNNNNNNNNNNN");
@@ -532,7 +533,9 @@ const searching_iterative_deepening_r = function (chessEngine_0x88_O, fen_start,
       return_search_result.uci_best_move = "bestmove " + move_to_string_uci_ml(0, packing_pv_line);//best_move
 
       // node_js^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-      //chessEngine_0x88_O?.node_js_return_search_result_on_depth_max_current_to_ChessEngine_0x88_С_from_searching_iterative_deepening_r(return_search_result);
+      if (TK_IS_NODE_JS_USE) {
+        chessEngine_0x88_O?.node_js_return_search_result_on_depth_max_current_to_ChessEngine_0x88_С_from_searching_iterative_deepening_r(return_search_result);
+      }
 
       //
       chessEngine_0x88_O?.return_search_result_on_depth_max_current_to_ChessEngine_0x88_С_from_searching_iterative_deepening_r(return_search_result);
