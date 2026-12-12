@@ -29,7 +29,7 @@ import {
   Каждой позиции присваеваем уникальный 64 битный ключ.
 */
 
-//const IS_NODE_JS_USE = true;// 
+//const TK_IS_NODE_JS_USE = true;// 
 const TK_IS_NODE_JS_USE = false;// 
 
 let key_64_equal = 0;// совпадающие ключи
@@ -54,69 +54,114 @@ const ini_key_array_64_tk = function () {
     }
 }
 
+//G///////////////////////////////////////////////////////////////////////////////
+// код написал Gemini 4 Hydrogen
 
-// здесь каждому положению каждой фигуры каждого цвета присваивается случайное число 
+// Детерминированный 64-битный ГПСЧ (SplitMix64)
+let prng_state = 0x123456789ABCDEF0n;
+
+/**
+ * Генерирует детерминированное 64-битное число
+ * @returns {bigint}
+ */
+const next_random_u64 = function () {
+    prng_state = (prng_state + 0x9E3779B97F4A7C15n) & 0xFFFFFFFFFFFFFFFFn;
+    let z = prng_state;
+    z = ((z ^ (z >> 30n)) * 0xBF58476D1CE4E5B9n) & 0xFFFFFFFFFFFFFFFFn;
+    z = ((z ^ (z >> 27n)) * 0x94D049BB133111EBn) & 0xFFFFFFFFFFFFFFFFn;
+    return (z ^ (z >> 31n)) & 0xFFFFFFFFFFFFFFFFn;
+};
+
+// Флаг, чтобы не пересчитывать массив ключей заново при каждом ходе
+let is_keys_initialized = false;
+
+// здесь каждому положению каждой фигуры каждого цвета присваивается детерминированное число 
 const ini_random_key_array_64_tk = function () {
-    //console.log("Transposition_table_0x88_C -> ini_random_key_array_32");
-    let uint_a_64 = new BigUint64Array(1);
-    let uint64 = 0n;
+    if (is_keys_initialized) return;
+
+    // Сбрасываем seed на случай повторной принудительной инициализации
+    prng_state = 0x123456789ABCDEF0n;
 
     ini_key_array_64_tk();
 
-    // заполняем трехмерный массив 15*64 = 832 ключей.  15*128 = 1 664 ячеек.
-    for (let name = 0; name < 15; name++) {// 0;15
+    // заполняем трехмерный массив 15*64 = 832 ключей
+    for (let name = 0; name < 15; name++) {
         for (let sq = 0; sq < 128; sq++) {
-
-            // если мы не вышли за пределы доски
-            if ((sq & 136) == 0) {// 136 0x88
-                // nnnnnnnnnnnnnnnnnnnnnn
-
-                if (TK_IS_NODE_JS_USE) {
-                    crypto.getRandomValues(uint_a_64);
-                } else {
-                    self.crypto.getRandomValues(uint_a_64);
-                }
-
-                uint64 = uint_a_64[0];//
-
-                key_array_64_tk[name][sq] = uint64;
+            if ((sq & 136) == 0) { // 136 0x88
+                key_array_64_tk[name][sq] = next_random_u64();
             }
         }
     }
 
-    // поищем совпадение ключей
-    for (let name1 = 0; name1 < 15; name1++) {
-        for (let sq1 = 0; sq1 < 128; sq1++) {
+    is_keys_initialized = true;
+};
+//////////////////////////////////////////////////////////////G//
 
-            //key_64_not_equal = key_64_not_equal + 1;
+/////////////////////////////////////////////////////////////////////////////////
+// // здесь каждому положению каждой фигуры каждого цвета присваивается случайное число 
+// const ini_random_key_array_64_tk = function () {
+//     //console.log("Transposition_table_0x88_C -> ini_random_key_array_32");
+//     let uint_a_64 = new BigUint64Array(1);
+//     let uint64 = 0n;
 
-            for (let name2 = 0; name2 < (15); name2++) {
-                for (let sq2 = 0; sq2 < 128; sq2++) {
+//     ini_key_array_64_tk();
 
-                    if (((sq1 & 136) == 0) && ((sq2 & 136) == 0)) {
+//     // заполняем трехмерный массив 15*64 = 832 ключей.  15*128 = 1 664 ячеек.
+//     for (let name = 0; name < 15; name++) {// 0;15
+//         for (let sq = 0; sq < 128; sq++) {
 
-                        if ((name1 == name2) && (sq1 == sq2)) {
-                            key_64_not_equal = key_64_not_equal + 1;
-                        } else {
-                            if (key_array_64_tk[name1][sq1] == key_array_64_tk[name2][sq2]) {
-                                key_64_equal = key_64_equal + 1;
-                            } else {
-                                key_64_not_equal = key_64_not_equal + 1;
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
+//             // если мы не вышли за пределы доски
+//             if ((sq & 136) == 0) {// 136 0x88
+//                 // nnnnnnnnnnnnnnnnnnnnnn
 
-    if (key_64_equal != 0) {
-        // если нет совпадений то 692 224
-        console.log("Transposition_table_0x88_C key_64_not_equal " + key_64_not_equal);
-        console.log("Transposition_table_0x88_C key_64_equal " + key_64_equal);
-    }
+//                 if (TK_IS_NODE_JS_USE) {
+//                     crypto.getRandomValues(uint_a_64);
+//                 } else {
+//                     self.crypto.getRandomValues(uint_a_64);
+//                 }
 
-}
+//                 uint64 = uint_a_64[0];//
+
+//                 key_array_64_tk[name][sq] = uint64;
+//             }
+//         }
+//     }
+
+//     // поищем совпадение ключей
+//     for (let name1 = 0; name1 < 15; name1++) {
+//         for (let sq1 = 0; sq1 < 128; sq1++) {
+
+//             //key_64_not_equal = key_64_not_equal + 1;
+
+//             for (let name2 = 0; name2 < (15); name2++) {
+//                 for (let sq2 = 0; sq2 < 128; sq2++) {
+
+//                     if (((sq1 & 136) == 0) && ((sq2 & 136) == 0)) {
+
+//                         if ((name1 == name2) && (sq1 == sq2)) {
+//                             key_64_not_equal = key_64_not_equal + 1;
+//                         } else {
+//                             if (key_array_64_tk[name1][sq1] == key_array_64_tk[name2][sq2]) {
+//                                 key_64_equal = key_64_equal + 1;
+//                             } else {
+//                                 key_64_not_equal = key_64_not_equal + 1;
+//                             }
+//                         }
+//                     }
+//                 }
+//             }
+//         }
+//     }
+
+//     if (key_64_equal != 0) {
+//         // если нет совпадений то 692 224
+//         console.log("Transposition_table_0x88_C key_64_not_equal " + key_64_not_equal);
+//         console.log("Transposition_table_0x88_C key_64_equal " + key_64_equal);
+//     }
+
+// }
+/////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////
 
 // 
 /**

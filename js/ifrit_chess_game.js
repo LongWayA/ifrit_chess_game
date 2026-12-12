@@ -12,20 +12,20 @@
 */
 
 // browser
-import { Mouse_R } from "./mouse.js";
-import { checkbox_R } from "./checkbox.js";
+import { Mouse_R } from "./user_input/mouse.js";
+import { checkbox_R } from "./browser/checkbox.js";
 
 // gui_chess
-import { Gui_chess_C } from "../gui_chess/i_gui_chess.js";
+import { Gui_chess_C } from "./gui_chess/i_gui_chess.js";
 
 // engine_chess_0x88
-import { ChessEngine_0x88_С } from "../chess_engine_0x88/i_chess_engine_0x88.js";
+import { ChessEngine_0x88_С } from "./chess_engine_0x88/i_chess_engine_0x88.js";
 
 // web
-import { get_text_requests } from "../web/counter.js";
+import { get_text_requests } from "./web/counter.js";
 
 //---
-import { Html5Canvas_C } from "../gui_chess/html5_canvas/html5_canvas.js";
+import { Html5Canvas_C } from "./gui_chess/html5_canvas/html5_canvas.js";
 
 /**
   * 
@@ -36,14 +36,41 @@ import { Html5Canvas_C } from "../gui_chess/html5_canvas/html5_canvas.js";
   * @property {checkbox_R} checkbox_O
   * @property {string} NAME
   * @property {string} position_fen
-  * @property {checkbox_R} checkbox_O
-  * @property {checkbox_R} checkbox_O
-  * @property {checkbox_R} checkbox_O
-  * 
+  * @property {string} INITIAL_POSITION_FEN
+  * @property {string} POSITION_FEN_2
+  * @property {string} POSITION_FEN_3 
+  * @property {string} POSITION_FEN_4
+  * @property {string} POSITION_FEN_5
+  * @property {string} POSITION_FEN_6
+  * @property {string} POSITION_FEN_PROMO
+  * @property {string} POSITION_FEN_CHEK
+  * @property {string} POSITION_FEN_CASTLE_1 
+  * @property {string} POSITION_FEN_CASTLE_2 
+  * @property {string} POSITION_FEN_CASTLE_3 
+  * @property {string} POSITION_FEN_CASTLE_4
+  * @property {string} POSITION_FEN_MAT
+  * @property {string} POSITION_FEN_PROMO_CAPT
+  * @property {function(): void} iniM
+  * @property {function(): void} startGame
+  * @property {function(): void} updateGame
+  * @property {function(): void} drawGame
+  * @property {function(number, number): void} mouseDown
+  * @property {function(number, number): void} mouseDown_2 
+  * @property {function(): void} click_cancel 
+  * @property {function(): void} click_first  
+  * @property {function(): void} click_second  
+  * @property {function(): void} make_move
+  * @property {function(): void} startGameButton
+  * @property {function(): void} goGameButton 
+  * @property {function(): void} startGameButton 
+  * @property {function(): void} fenGameButton   
+  * @property {function(): void} left
+  * @property {function(): void} right
   * 
   */
 
 // корневой объект программы. поэтому объект, а не класс
+/** @type {IfritChessGame_R} */
 let IfritChessGame_R = {
 
     chessEngine_0x88_O: new ChessEngine_0x88_С(),// шахматный движок на доске 0x88
